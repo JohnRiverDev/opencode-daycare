@@ -22,7 +22,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - `npm run dev` — dev server on http://localhost:3000
 - `npm run lint` — runs plain `eslint` (no `next lint`, no typecheck step)
 - No test framework is installed yet. For typechecking use `npx tsc --noEmit`.
-- Single-package repo: no workspaces, no build codegen, no migrations.
+- Single-package repo: no workspaces or build codegen. Database changes are versioned in `supabase/migrations/`.
 
 ## Spec-driven workflow
 
@@ -55,6 +55,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Cargar la skill `supabase` antes de trabajar con cualquier funcionalidad de Supabase.
 - Cargar la skill `supabase-postgres-best-practices` antes de crear o modificar schema de base de datos, políticas RLS, triggers, funciones o índices.
 - Usar Context7 para consultar documentación actualizada de Next.js, Supabase, y otras librerías del stack.
+- **Toda manipulación de la base de datos requiere una migración versionada** en `supabase/migrations/`: cambios de esquema, políticas, funciones, triggers, índices y también cambios de datos/seed. No hacer cambios directos a la base de datos (por SQL Editor, MCP o CLI) sin que el SQL correspondiente esté primero guardado y revisable como migración.
+- La migración no se aplica a una base remota sin revisión y autorización explícita del usuario. Cuando se aplique, verificar el resultado en la base de datos y no marcar como cumplidos criterios que solo se hayan inspeccionado estáticamente.
 
 ## Agents
 - spec-verifier: Verifica, corrige y marca los criterios de aceptación ("Acceptance criteria") de un spec. Usa Context7 para validar las recomendaciones de Next.js y el MCP de Playwright con visión para comparar pantallas contra los mockups.
