@@ -26,7 +26,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Spec-driven workflow
 
-- Features are designed with the `/spec` skill and implemented with `/spec-impl` (see `.agents/skills/`). Specs live in `specs/NN-slug.md` (zero-padded numbers); `/spec-impl` expects state `Approved` and creates a branch named `spec-NN-slug`.
+- Features are designed with the `/spec` skill and implemented with `/spec-impl` (see `.agents/skills/`). Specs live in `specs/NN-slug.md` or subdirectories like `specs/db/NN-slug.md` for database-related specs and `specs/ui/NN-slug.md` for UI specs; `/spec-impl` expects state `Approved` and creates a branch named `spec-NN-slug`.
 - `specs/` does not exist yet — the first `/spec` run creates it (and seeds `specs/.spec-config.yml`).
 
 ## Design references
