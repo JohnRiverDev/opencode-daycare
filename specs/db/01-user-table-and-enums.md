@@ -1,6 +1,6 @@
 # Spec 01 — Tabla de usuarios y enumeraciones
 
-**State:** Draft  
+**State:** Approved  
 **Date:** 2026-12-04  
 **Objective:** Crear los enumerados de usuario (`user_role`, `user_status`), la tabla `public.users` vinculada a `auth.users` y `public.daycares`, sus políticas de seguridad (RLS) iniciales y el seed del usuario 'staff' de pruebas.
 
