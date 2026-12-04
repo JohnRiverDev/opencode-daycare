@@ -1,6 +1,6 @@
 # SPEC 06 — Tabla `daycares`
 
-> **Estado:** Approved
+> **Estado:** Implemented
 > **Depende de:** —
 > **Fecha:** 2026-10-13
 > **Objetivo:** Crear la tabla `daycares` en Supabase con RLS activado, trigger de `updated_at` automático, y seed de 4 guarderías de ejemplo ("Guardería Sala Soles" como principal).
