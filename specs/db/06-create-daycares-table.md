@@ -1,6 +1,6 @@
 # SPEC 06 — Tabla `daycares`
 
-> **Estado:** Approved
+> **Estado:** Implemented
 > **Depende de:** —
 > **Fecha:** 2026-10-13
 > **Objetivo:** Crear la tabla `daycares` en Supabase con RLS activado, trigger de `updated_at` automático, y seed de 4 guarderías de ejemplo ("Guardería Sala Soles" como principal).
@@ -108,8 +108,8 @@ UUIDs fijos para el seed — permiten que otras tablas referencien "Guardería S
 
 ## Notas de verificación
 
-- **Método de verificación:** Inspección estática de `supabase/migrations/001_create_daycares.sql`, contraste de los patrones de trigger y RLS con Context7, y comandos `npm run lint` y `npx tsc --noEmit`. El lint terminó sin errores (con un warning preexistente de `<img>` en `components/feed/post-card.tsx`) y TypeScript terminó sin errores.
-- **Resultado:** El SQL define las columnas, función/trigger, RLS y cuatro filas descritas en la spec. Sin embargo, no se ejecutó en PostgreSQL y no se confirmó su validez mediante un parser/servidor. Por ello, los criterios que exigen verificar la tabla, seed, RLS y el comportamiento del trigger permanecen pendientes. La migración no se aplicó a la base remota; el archivo permanece disponible para revisión.
+- **Método de verificación:** Inspección estática de `supabase/migrations/001_create_daycares.sql` y ejecución en la base local mediante `npx supabase db reset`, seguida de consultas SQL de estructura, RLS, trigger y seed.
+- **Resultado:** La migración se aplicó sin errores en el stack local. Se confirmaron las cinco columnas y sus defaults/nullability, RLS activo, el trigger `set_updated_at`, exactamente cuatro filas completas de seed y la guardería principal con el nombre esperado. Un bloque SQL de prueba confirmó que `updated_at` cambia al actualizar `name`. No se aplicó la migración a una base remota.
 
 ## Decisiones
 
