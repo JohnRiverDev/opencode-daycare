@@ -15,7 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Tailwind CSS **v4**: no `tailwind.config.*` file exists. Theme customization goes in `app/globals.css` via `@theme` (CSS-first config).
 - Path alias `@/*` maps to the repo root (e.g. `@/app/...`).
 - ESLint 9 flat config (`eslint.config.mjs`) with `eslint-config-next` core-web-vitals + typescript presets.
-- Supabase: Backend as a Service (BaaS) para autenticación, base de datos PostgreSQL, storage, realtime y edge functions.
+- Supabase: Backend as a Service (BaaS) para autenticación, base de datos PostgreSQL, storage, realtime y edge functions. Se utilizan los paquetes oficiales `@supabase/supabase-js` y `@supabase/ssr` con helpers específicos para Server Components, Client Components y Middleware en Next.js (`utils/supabase/`).
 
 ## Commands
 
