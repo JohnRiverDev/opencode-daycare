@@ -1,6 +1,6 @@
 # Spec 01 — Tabla de usuarios y enumeraciones
 
-**State:** Approved  
+**State:** Implemented  
 **Date:** 2026-12-04  
 **Objective:** Crear los enumerados de usuario (`user_role`, `user_status`), la tabla `public.users` vinculada a `auth.users` y `public.daycares`, sus políticas de seguridad (RLS) iniciales y el seed del usuario 'staff' de pruebas.
 
@@ -67,11 +67,11 @@ CREATE TYPE public.user_status AS ENUM ('pending', 'active');
 
 ## 4. Criterios de aceptación
 
-- [ ] La migración SQL `002_create_users_and_enums.sql` se ejecuta limpiamente sin errores.
-- [ ] Existen los tipos `user_role` y `user_status` en la base de datos.
-- [ ] La tabla `public.users` cuenta con todas sus columnas, constraints y claves foráneas a `auth.users` y `daycares`.
-- [ ] RLS está activado en `public.users` con sus políticas iniciales.
-- [ ] El usuario `john@architeqstudio.com` (`staff`) existe en la base de datos vinculado a Guardería Sala Soles.
+- [x] La migración SQL `002_create_users_and_enums.sql` se ejecuta limpiamente sin errores.
+- [x] Existen los tipos `user_role` y `user_status` en la base de datos.
+- [x] La tabla `public.users` cuenta con todas sus columnas, constraints y claves foráneas a `auth.users` y `daycares`.
+- [x] RLS está activado en `public.users` con sus políticas iniciales.
+- [x] El usuario `john@architeqstudio.com` (`staff`) existe en la base de datos vinculado a Guardería Sala Soles.
 
 ---
 
@@ -86,3 +86,13 @@ CREATE TYPE public.user_status AS ENUM ('pending', 'active');
 ## 6. Riesgos identificados
 
 - **Hashing de contraseñas en PostgreSQL:** Para crear el usuario directamente en `auth.users` mediante SQL, se debe asegurar el uso correcto de `extensions.pgcrypto` o `crypt()` para mantener compatibilidad con el módulo Auth de Supabase local.
+
+## Notas de verificación
+
+- Verificación ejecutada con `npx supabase start` y consultas SQL locales contra `127.0.0.1:54322`.
+- La migración `001_create_daycares.sql` y la migración `002_create_users_and_enums.sql` se aplicaron sin errores durante el arranque del stack local.
+- Se confirmó la existencia y los valores de `user_role` y `user_status`.
+- Se confirmaron las diez columnas de `public.users`, sus constraints hacia `auth.users` y `public.daycares`, el trigger `set_users_updated_at` y RLS con tres políticas para `authenticated`.
+- Se confirmó `john@architeqstudio.com` con rol `staff` vinculado a `Guardería Sala Soles`.
+- Durante la auditoría se corrigió `create table if not public.users` por `create table if not exists public.users`.
+- Se reemplazó la consulta recursiva de la política de staff por una función `SECURITY DEFINER` con `search_path` controlado.

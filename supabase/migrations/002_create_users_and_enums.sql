@@ -12,7 +12,7 @@ do $$ begin
 end $$;
 
 -- 2. Crear tabla public.users
-create table if not public.users (
+create table if not exists public.users (
   id                    uuid primary key references auth.users(id) on delete cascade,
   daycare_id            uuid not null references public.daycares(id) on delete cascade,
   role                  public.user_role not null default 'parent',
@@ -36,6 +36,25 @@ create trigger set_users_updated_at
 alter table public.users enable row level security;
 
 -- 5. Políticas RLS iniciales
+create or replace function public.is_staff_in_daycare(target_daycare_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.users as u
+    where u.id = (select auth.uid())
+      and u.role = 'staff'
+      and u.daycare_id = target_daycare_id
+  );
+$$;
+
+revoke execute on function public.is_staff_in_daycare(uuid) from public;
+grant execute on function public.is_staff_in_daycare(uuid) to authenticated;
+
 drop policy if exists "Users can read own profile" on public.users;
 create policy "Users can read own profile" on public.users
   for select
@@ -54,12 +73,7 @@ create policy "Staff can read users in same daycare" on public.users
   for select
   to authenticated
   using (
-    exists (
-      select 1 from public.users as u
-      where u.id = (select auth.uid())
-        and u.role = 'staff'
-        and u.daycare_id = public.users.daycare_id
-    )
+    (select public.is_staff_in_daycare(public.users.daycare_id))
   );
 
 -- 6. Seed del usuario staff de pruebas (john@architeqstudio.com / Abc123?)
